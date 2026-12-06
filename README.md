@@ -1,29 +1,64 @@
-# အခမဲ့ Domain & API Keys
+# Free Domain + Create Team System
 
-ငွေမကုန်ဘဲ သုံးနိုင်တဲ့ **Domain / Subdomain** နဲ့ **API Key** service များကို စုစည်းပြသသော website။
+**ငွေမကုန် · အချိန်သက်သာ · တစ်နေရာတည်းမှာ ပြီးစီးနိုင်သော စနစ်**
 
-## Live Site
+Website / App ဖန်တီးချင်သူအတွက် အခမဲ့ workflow တစ်ခုလုံး။
 
-GitHub Pages ဖွင့်ပြီးရင်:
+## Live Website (GitHub Pages ဖွင့်ပြီးရင်)
 
 **https://nannwinthmone-blip.github.io/free-domain-api-keys/**
 
-## GitHub Pages ဖွင့်နည်း (အခမဲ့)
-
-1. ဒီ repo ရဲ့ **Settings** → **Pages** သို့ သွားပါ
-2. **Source** မှာ `Deploy from a branch` ရွေးပါ
-3. Branch: `main` / folder: `/ (root)` ရွေးပြီး **Save**
-4. ၁-၂ မိနစ် စောင့်ပြီး အပေါ်က URL ကို ဖွင့်ကြည့်ပါ
-
-## ပါဝင်သော အကြောင်းအရာ
-
-- Free subdomain services (GitHub Pages, Cloudflare Pages, is-a.dev, eu.org စသဖြင့်)
-- Free AI / LLM API keys (Google Gemini, Groq, OpenRouter စသဖြင့်)
-
-## နောက်ထပ် ထည့်ချင်ရင်
-
-`index.html` ကို edit လုပ်ပြီး card အသစ်ထည့်နိုင်ပါတယ်။ Commit လုပ်ပြီးရင် Pages က အလိုအလျောက် update ဖြစ်ပါမယ်။
+### Create Team (Q&A + AI Agents + Auto GitHub Repo)
+**https://nannwinthmone-blip.github.io/free-domain-api-keys/create-team.html**
 
 ---
+
+## ဒီစနစ်မှာ ဘာတွေ လုပ်နိုင်လဲ?
+
+1. **Free Domain & API Keys Directory**  
+   အခမဲ့ subdomain နှင့် free AI API keys စာရင်း
+
+2. **Answer & Question Chat Bot**  
+   သင် ဖန်တီးချင်တာကို အဆင့်ဆင့် မေးပြီး requirement စုဆောင်း
+
+3. **Free Create Team (AI Agents)**  
+   - Planner  
+   - Designer  
+   - Coder  
+   - Reviewer  
+   → သင့် free AI key (Groq / OpenRouter / Gemini) သုံးပြီး website code ဖန်တီး
+
+4. **GitHub Auto Repo**  
+   ဖန်တီးပြီးသော code ကို GitHub မှာ အလိုအလျောက် public repo ဖန်တီး + index.html တင် + Pages ဖွင့်ရန် ကြိုးစား
+
+အားလုံး **100% free** (သင့် free API key + free GitHub account သာ လိုအပ်)
+
+---
+
+## GitHub Pages ဖွင့်နည်း (တစ်ခါသာ လုပ်ရ)
+
+1. [ဒီ repo](https://github.com/nannwinthmone-blip/free-domain-api-keys) ကို ဖွင့်ပါ  
+2. **Settings** → ဘယ်ဘက် **Pages**  
+3. Source: **Deploy from a branch**  
+4. Branch: **main** + folder: **/ (root)** → **Save**  
+5. ၁–၂ မိနစ် စောင့်ပြီး အပေါ်က Live URL ကို ဖွင့်ပါ
+
+---
+
+## အသုံးပြုပုံ အကျဉ်း
+
+1. Create Team စာမျက်နှာ ဖွင့်  
+2. Free AI key ထည့်  
+3. (လိုရင်) GitHub Personal Access Token ထည့် (`repo` scope)  
+4. Chat Bot နဲ့ စကားပြော  
+5. **Create Team စတင်မယ်** နှိပ်  
+6. Code Download သို့မဟုတ် **GitHub Repo အလိုအလျောက် ဖန်တီးမယ်** နှိပ်
+
+---
+
+## ဖိုင်များ
+
+- `index.html` — ပင်မစာမျက်နှာ (Directory + လင့်ခ်)
+- `create-team.html` — အပြည့်အစုံ Workflow (Chat + Agents + Auto Repo)
 
 Created for the Domain website project · 100% free
