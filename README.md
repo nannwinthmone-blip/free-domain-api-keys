@@ -4,7 +4,7 @@
 
 Website / App ဖန်တီးချင်သူအတွက် အခမဲ့ workflow တစ်ခုလုံး။
 
-## Live Website (GitHub Pages ဖွင့်ပြီးရင်)
+## Live Website
 
 **https://nannwinthmone-blip.github.io/free-domain-api-keys/**
 
@@ -61,4 +61,4 @@ Website / App ဖန်တီးချင်သူအတွက် အခမဲ�
 - `index.html` — ပင်မစာမျက်နှာ (Directory + လင့်ခ်)
 - `create-team.html` — အပြည့်အစုံ Workflow (Chat + Agents + Auto Repo)
 
-Created for the Domain website project · 100% free
+Created for the Domain website project · 100% free · Updated to trigger Pages
