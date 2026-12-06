@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>အခမဲ့ Domain & API Keys</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+    main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem; }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--green);
+      border-left: 4px solid var(--green);
+      padding-left: 0.75rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .card a {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .card a:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block;
+      background: #0f766e33;
+      color: #5eead4;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #334155;
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>အခမဲ့ Domain & API Keys</h1>
+    <p>ငွေမကုန်ဘဲ သုံးနိုင်တဲ့ Domain / Subdomain နဲ့ API Key service များကို စုစည်းထားပါတယ်။ Personal project များအတွက် အဆင်ပြေပါတယ်။</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>အခမဲ့ Domain / Subdomain</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">GitHub Pages</span>
+          <h3>username.github.io</h3>
+          <p>Public repo တစ်ခုကနေ တိုက်ရိုက် free hosting + subdomain ရရှိနိုင်ပါတယ်။ အလွယ်ဆုံး နည်းလမ်း။</p>
+          <a href="https://pages.github.com/" target="_blank" rel="noopener">သွားကြည့်ရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Cloudflare Pages</span>
+          <h3>project.pages.dev</h3>
+          <p>Bandwidth unlimited၊ အလွန်မြန်၊ custom domain ချိတ်နိုင်ပါတယ်။ Static site အတွက် အကောင်းဆုံး free option။</p>
+          <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">သွားကြည့်ရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Developer</span>
+          <h3>is-a.dev</h3>
+          <p>yourname.is-a.dev ရဖို့ GitHub PR တင်ရုံပါပဲ။ Developer personal site များအတွက် သင့်တော်ပါတယ်။</p>
+          <a href="https://is-a.dev/" target="_blank" rel="noopener">သွားကြည့်ရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Long-running</span>
+          <h3>eu.org</h3>
+          <p>name.eu.org — နှစ်ပေါင်းများစွာ ရှိနေတဲ့ free subdomain။ ကိုယ့် DNS server သုံးနိုင်ပါတယ်။</p>
+          <a href="https://nic.eu.org/" target="_blank" rel="noopener">သွားကြည့်ရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Hosting</span>
+          <h3>Vercel / Netlify</h3>
+          <p>project.vercel.app သို့မဟုတ် site.netlify.app — framework များနဲ့ deploy လုပ်ရင် အလိုအလျောက် subdomain ရပါတယ်။</p>
+          <a href="https://vercel.com/" target="_blank" rel="noopener">Vercel →</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>အခမဲ့ API Keys (အဓိကအားဖြင့် AI / LLM)</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">AI</span>
+          <h3>Google AI Studio (Gemini)</h3>
+          <p>Gemini Flash စတဲ့ models များ free tier ရရှိနိုင်ပါတယ်။ Credit card မလိုအပ်ပါ။</p>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Key ရယူရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Fast</span>
+          <h3>Groq</h3>
+          <p>အလွန်မြန်တဲ့ inference။ Free tier မှာ rate limit ရှိပါတယ်။</p>
+          <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Key ရယူရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Many models</span>
+          <h3>OpenRouter</h3>
+          <p>:free models များ (၅၀ request/day)။ တစ်ခုတည်းသော key နဲ့ models အများကြီး သုံးနိုင်ပါတယ်။</p>
+          <a href="https://openrouter.ai/" target="_blank" rel="noopener">သွားကြည့်ရန် →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Cloudflare</span>
+          <h3>Workers AI</h3>
+          <p>Cloudflare account နဲ့ free AI models သုံးနိုင်ပါတယ်။</p>
+          <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Docs →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Other</span>
+          <h3>NASA, JSONPlaceholder စသဖြင့်</h3>
+          <p>Weather, space, fake data စတဲ့ free public APIs များလည်း ရှိပါတယ်။</p>
+          <a href="https://api.nasa.gov/" target="_blank" rel="noopener">NASA API →</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>မှတ်ချက်</h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Free tier များသည် အချိန်နှင့်အမျှ ပြောင်းလဲနိုင်ပါတယ်။ Rate limit၊ commercial use ကန့်သတ်ချက်များကို တစ်ခုချင်းစီ ကိုယ်တိုင် စစ်ဆေးပါ။
+        ဤ site သည် information directory သာဖြစ်ပြီး၊ service များ၏ တရားဝင် terms ကို လိုက်နာရပါမည်။
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with ❤️ · <a href="https://github.com/nannwinthmone-blip/free-domain-api-keys">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
