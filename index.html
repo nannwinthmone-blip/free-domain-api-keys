@@ -12,6 +12,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --green: #4ade80;
+      --purple: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -32,7 +33,22 @@
       margin-bottom: 0.5rem;
       color: var(--accent);
     }
-    header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto 1.25rem; }
+    .cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    }
     main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem; }
     section { margin-bottom: 2.5rem; }
     h2 {
@@ -91,6 +107,7 @@
   <header>
     <h1>အခမဲ့ Domain & API Keys</h1>
     <p>ငွေမကုန်ဘဲ သုံးနိုင်တဲ့ Domain / Subdomain နဲ့ API Key service များကို စုစည်းထားပါတယ်။ Personal project များအတွက် အဆင်ပြေပါတယ်။</p>
+    <a class="cta" href="create-team.html">Free Create Team စတင်မယ် →</a>
   </header>
 
   <main>
