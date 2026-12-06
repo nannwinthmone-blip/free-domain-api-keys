@@ -69,8 +69,9 @@
     .dot.blue { background: var(--accent); }
     .dot.green { background: var(--green); }
     .dot.purple { background: var(--purple); }
+    .dot.orange { background: var(--orange); }
     .chat-box {
-      height: 340px;
+      height: 320px;
       overflow-y: auto;
       padding: 1rem;
       display: flex;
@@ -128,7 +129,7 @@
     }
     .key-area input {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
       background: #0f172a;
       border: 1px solid #334155;
       color: var(--text);
@@ -145,7 +146,7 @@
     }
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0.75rem;
       padding: 1rem;
     }
@@ -186,10 +187,11 @@
       font-size: 0.9rem;
     }
     .btn.secondary { background: #334155; color: var(--text); }
+    .btn.github { background: #238636; color: white; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .output {
       padding: 1rem;
-      max-height: 320px;
+      max-height: 280px;
       overflow-y: auto;
       font-family: ui-monospace, monospace;
       font-size: 0.85rem;
@@ -198,6 +200,12 @@
       color: #a5f3fc;
     }
     .hidden { display: none !important; }
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 1.1rem 0.85rem;
+    }
+    .note a { color: var(--accent); }
     footer {
       text-align: center;
       padding: 1rem;
@@ -214,17 +222,28 @@
   </header>
 
   <div class="container">
-    <!-- API Key -->
+    <!-- AI Key -->
     <div class="panel">
-      <div class="panel-header"><span class="dot blue"></span> Free AI Key (ကိုယ်ပိုင် key ထည့်ပါ)</div>
+      <div class="panel-header"><span class="dot blue"></span> Free AI Key</div>
       <div class="key-area">
         <select id="provider">
           <option value="groq">Groq (အမြန်)</option>
           <option value="openrouter">OpenRouter (:free)</option>
           <option value="gemini">Google Gemini</option>
         </select>
-        <input type="password" id="apiKey" placeholder="သင့် free API key ကို ဒီမှာ ကူးထည့်ပါ...">
+        <input type="password" id="apiKey" placeholder="Free AI API key...">
       </div>
+    </div>
+
+    <!-- GitHub Token -->
+    <div class="panel">
+      <div class="panel-header"><span class="dot orange"></span> GitHub Auto Repo (အခမဲ့)</div>
+      <div class="key-area">
+        <input type="password" id="githubToken" placeholder="GitHub Personal Access Token (repo scope)">
+      </div>
+      <p class="note">
+        Token ရယူရန်: <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a> → Generate new token (classic) → <b>repo</b> scope ရွေးပါ။ Public repo ဖန်တီးဖို့ လုံလောက်ပါတယ်။ Token သည် browser ထဲမှာသာ ရှိပြီး server သို့ မပို့ပါ။
+      </p>
     </div>
 
     <!-- Q&A Chat -->
@@ -241,30 +260,31 @@
     <div class="panel">
       <div class="panel-header"><span class="dot purple"></span> Free Create Team (AI Agents)</div>
       <div class="team-grid">
-        <div class="agent-card" id="agent-planner">
+        <div class="agent-card">
           <h4>Planner</h4>
           <p>လိုအပ်ချက် စီမံ</p>
           <div class="status idle" id="status-planner">Idle</div>
         </div>
-        <div class="agent-card" id="agent-designer">
+        <div class="agent-card">
           <h4>Designer</h4>
           <p>UI / Layout</p>
           <div class="status idle" id="status-designer">Idle</div>
         </div>
-        <div class="agent-card" id="agent-coder">
+        <div class="agent-card">
           <h4>Coder</h4>
           <p>Code ဖန်တီး</p>
           <div class="status idle" id="status-coder">Idle</div>
         </div>
-        <div class="agent-card" id="agent-reviewer">
+        <div class="agent-card">
           <h4>Reviewer</h4>
-          <p>စစ်ဆေး / ပြင်</p>
+          <p>စစ်ဆေး</p>
           <div class="status idle" id="status-reviewer">Idle</div>
         </div>
       </div>
       <div class="actions">
         <button class="btn" id="startTeamBtn" disabled>Create Team စတင်မယ်</button>
         <button class="btn secondary" id="downloadBtn" disabled>Code Download</button>
+        <button class="btn github" id="githubBtn" disabled>GitHub Repo အလိုအလျောက် ဖန်တီးမယ်</button>
         <button class="btn secondary" id="resetBtn">Reset</button>
       </div>
       <div class="output hidden" id="outputBox"></div>
@@ -272,39 +292,38 @@
   </div>
 
   <footer>
-    100% Free · သင့် API key သာ အသုံးပြုသည် · Data သည် browser ထဲမှာသာ ရှိသည်
+    100% Free · သင့် AI key + GitHub Token သာ အသုံးပြုသည် · Data သည် browser ထဲမှာသာ ရှိသည်
   </footer>
 
   <script>
-    // ===== State =====
     const state = {
       step: 0,
       answers: {},
-      brief: null,
-      finalCode: null
+      finalCode: null,
+      repoUrl: null
     };
 
     const questions = [
       { key: "type", q: "ဘာ ဖန်တီးချင်လဲ? (ဥပမာ: Landing Page, Portfolio, Todo App, Blog, Dashboard)" },
-      { key: "name", q: "Project / Website နာမည် ဘာလဲ?" },
+      { key: "name", q: "Project / Website နာမည် ဘာလဲ? (GitHub repo နာမည်လည်း ဒီအတိုင်း သုံးမယ်)" },
       { key: "pages", q: "စာမျက်နှာ ဘယ်နှစ်ခု / ဘာတွေ ပါမလဲ? (ဥပမာ: Home, About, Contact)" },
       { key: "features", q: "အဓိက feature တွေ ဘာတွေ လိုချင်လဲ?" },
       { key: "style", q: "Design style ဘယ်လို လိုချင်လဲ? (ဥပမာ: Modern dark, Minimal, Colorful, Professional)" },
       { key: "extra", q: "နောက်ထပ် ပြောချင်တာ ရှိရင် ပြောပါ။ မရှိရင် 'ပြီးပြီ' လို့ ရိုက်ပါ။" }
     ];
 
-    // ===== DOM =====
     const chatBox = document.getElementById('chatBox');
     const userInput = document.getElementById('userInput');
     const sendBtn = document.getElementById('sendBtn');
     const startTeamBtn = document.getElementById('startTeamBtn');
     const downloadBtn = document.getElementById('downloadBtn');
+    const githubBtn = document.getElementById('githubBtn');
     const resetBtn = document.getElementById('resetBtn');
     const outputBox = document.getElementById('outputBox');
     const apiKeyInput = document.getElementById('apiKey');
     const providerSelect = document.getElementById('provider');
+    const githubTokenInput = document.getElementById('githubToken');
 
-    // ===== Helpers =====
     function addMsg(text, who = 'bot') {
       const div = document.createElement('div');
       div.className = 'msg ' + who;
@@ -315,6 +334,7 @@
 
     function setStatus(agent, status) {
       const el = document.getElementById('status-' + agent);
+      if (!el) return;
       el.className = 'status ' + status;
       el.textContent = status === 'idle' ? 'Idle' : status === 'working' ? 'Working...' : 'Done';
     }
@@ -330,13 +350,11 @@
       }
     }
 
-    // ===== Chat Flow =====
     function handleAnswer() {
       const text = userInput.value.trim();
       if (!text) return;
       addMsg(text, 'user');
       userInput.value = '';
-
       if (state.step < questions.length) {
         state.answers[questions[state.step].key] = text;
         state.step++;
@@ -345,24 +363,18 @@
     }
 
     sendBtn.addEventListener('click', handleAnswer);
-    userInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') handleAnswer();
-    });
+    userInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleAnswer(); });
 
-    // ===== AI Call (simple free providers) =====
     async function callAI(systemPrompt, userPrompt) {
       const key = apiKeyInput.value.trim();
       const provider = providerSelect.value;
-      if (!key) throw new Error('API Key ထည့်ပါ');
+      if (!key) throw new Error('AI API Key ထည့်ပါ');
 
       let url, headers, body;
 
       if (provider === 'groq') {
         url = 'https://api.groq.com/openai/v1/chat/completions';
-        headers = {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + key
-        };
+        headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
         body = {
           model: 'llama-3.3-70b-versatile',
           messages: [
@@ -373,10 +385,7 @@
         };
       } else if (provider === 'openrouter') {
         url = 'https://openrouter.ai/api/v1/chat/completions';
-        headers = {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + key
-        };
+        headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
         body = {
           model: 'meta-llama/llama-3.3-70b-instruct:free',
           messages: [
@@ -384,84 +393,69 @@
             { role: 'user', content: userPrompt }
           ]
         };
-      } else { // gemini
+      } else {
         url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + key;
         headers = { 'Content-Type': 'application/json' };
         body = {
-          contents: [{
-            parts: [{ text: systemPrompt + '\n\n' + userPrompt }]
-          }]
+          contents: [{ parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }]
         };
       }
 
-      const res = await fetch(url, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(body)
-      });
-
+      const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
       if (!res.ok) {
         const err = await res.text();
-        throw new Error('API Error: ' + res.status + ' ' + err.slice(0, 200));
+        throw new Error('AI API Error: ' + res.status + ' ' + err.slice(0, 180));
       }
-
       const data = await res.json();
-
       if (provider === 'gemini') {
         return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response';
       }
       return data.choices?.[0]?.message?.content || 'No response';
     }
 
-    // ===== Create Team Workflow =====
     async function runCreateTeam() {
       startTeamBtn.disabled = true;
       outputBox.classList.remove('hidden');
       outputBox.textContent = 'Create Team စတင်နေပါသည်...\n';
 
-      const brief = Object.entries(state.answers)
-        .map(([k, v]) => k + ': ' + v)
-        .join('\n');
+      const brief = Object.entries(state.answers).map(([k, v]) => k + ': ' + v).join('\n');
 
       try {
-        // 1. Planner
         setStatus('planner', 'working');
         const plan = await callAI(
-          'You are a product planner. Create a clear structured plan for a website/app based on the user requirements. Reply in Burmese + English mix if needed. Be concise.',
+          'You are a product planner. Create a clear structured plan for a website/app. Reply concise, Burmese+English ok.',
           'User requirements:\n' + brief
         );
         setStatus('planner', 'done');
         outputBox.textContent += '\n=== PLANNER ===\n' + plan + '\n';
 
-        // 2. Designer
         setStatus('designer', 'working');
         const design = await callAI(
-          'You are a UI/UX designer. Based on the plan, describe the layout, colors, sections and component structure. Keep it practical for a single HTML page.',
+          'You are a UI/UX designer. Describe layout, colors, sections for a single HTML page. Practical and short.',
           'Plan:\n' + plan
         );
         setStatus('designer', 'done');
         outputBox.textContent += '\n=== DESIGNER ===\n' + design + '\n';
 
-        // 3. Coder
         setStatus('coder', 'working');
         const code = await callAI(
-          'You are an expert frontend developer. Generate a complete, beautiful, responsive single-file HTML page (with embedded CSS and minimal JS if needed) based on the plan and design. Output ONLY the full HTML code, nothing else. Use modern dark theme if not specified.',
+          'You are an expert frontend developer. Generate a complete, beautiful, responsive single-file HTML (embedded CSS + minimal JS). Output ONLY the full HTML code, nothing else. Prefer modern dark theme.',
           'Plan:\n' + plan + '\n\nDesign:\n' + design
         );
         setStatus('coder', 'done');
         state.finalCode = code.replace(/```html|```/g, '').trim();
         outputBox.textContent += '\n=== CODER (HTML generated) ===\n';
 
-        // 4. Reviewer
         setStatus('reviewer', 'working');
         const review = await callAI(
-          'You are a code reviewer. Quickly check the HTML for obvious issues and suggest 2-3 small improvements. Be short.',
-          state.finalCode.slice(0, 3000)
+          'You are a code reviewer. Quickly check the HTML and suggest 2-3 small improvements. Be short.',
+          state.finalCode.slice(0, 2800)
         );
         setStatus('reviewer', 'done');
-        outputBox.textContent += '\n=== REVIEWER ===\n' + review + '\n\n✅ Create Team ပြီးဆုံးပါပြီ! Download နှိပ်ပြီး code ယူနိုင်ပါပြီ။';
+        outputBox.textContent += '\n=== REVIEWER ===\n' + review + '\n\n✅ Create Team ပြီးဆုံးပါပြီ!\n→ Code Download သို့မဟုတ် GitHub Repo အလိုအလျောက် ဖန်တီးနိုင်ပါပြီ။';
 
         downloadBtn.disabled = false;
+        githubBtn.disabled = false;
 
       } catch (err) {
         outputBox.textContent += '\n\n❌ Error: ' + err.message;
@@ -480,12 +474,117 @@
       a.click();
     });
 
-    resetBtn.addEventListener('click', () => {
-      location.reload();
-    });
+    // ===== Auto create GitHub Repo + push index.html =====
+    async function createGithubRepo() {
+      const token = githubTokenInput.value.trim();
+      if (!token) {
+        alert('GitHub Personal Access Token ထည့်ပါ (repo scope)');
+        return;
+      }
+      if (!state.finalCode) {
+        alert('အရင် Create Team ကို ပြီးအောင် လုပ်ပါ');
+        return;
+      }
 
-    // Start chat
-    addMsg("မင်္ဂလာပါ! ကျွန်တော်က Free Create Team ရဲ့ Answer & Question Bot ပါ။\nသင် ဖန်တီးချင်တဲ့ website / app အကြောင်း အဆင့်ဆင့် မေးပါမယ်။ စတင်လိုက်ရအောင်။");
+      githubBtn.disabled = true;
+      outputBox.textContent += '\n\n⏳ GitHub Repo ဖန်တီးနေပါသည်...\n';
+
+      const repoName = (state.answers.name || 'my-ai-site')
+        .toLowerCase()
+        .replace(/[^a-z0-9-_]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 80) || 'my-ai-site';
+
+      try {
+        // 1. Create public repo
+        const createRes = await fetch('https://api.github.com/user/repos', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'token ' + token,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          body: JSON.stringify({
+            name: repoName,
+            description: 'Created by Free Create Team · ' + (state.answers.type || 'Website'),
+            private: false,
+            auto_init: false
+          })
+        });
+
+        if (!createRes.ok) {
+          const err = await createRes.json();
+          throw new Error(err.message || ('Create repo failed: ' + createRes.status));
+        }
+
+        const repo = await createRes.json();
+        const owner = repo.owner.login;
+        state.repoUrl = repo.html_url;
+
+        outputBox.textContent += '✅ Repo ဖန်တီးပြီး: ' + state.repoUrl + '\n';
+
+        // 2. Put index.html
+        const contentBase64 = btoa(unescape(encodeURIComponent(state.finalCode)));
+
+        const putRes = await fetch(`https://api.github.com/repos/${owner}/${repoName}/contents/index.html`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'token ' + token,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          body: JSON.stringify({
+            message: 'Initial commit · Free Create Team',
+            content: contentBase64
+          })
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json();
+          throw new Error(err.message || ('Upload file failed: ' + putRes.status));
+        }
+
+        outputBox.textContent += '✅ index.html တင်ပြီး\n';
+
+        // 3. Enable GitHub Pages (best effort)
+        try {
+          await fetch(`https://api.github.com/repos/${owner}/${repoName}/pages`, {
+            method: 'POST',
+            headers: {
+              'Authorization': 'token ' + token,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'X-GitHub-Api-Version': '2022-11-28'
+            },
+            body: JSON.stringify({
+              source: { branch: 'main', path: '/' }
+            })
+          });
+          outputBox.textContent += '✅ GitHub Pages ဖွင့်ရန် ကြိုးစားပြီး (Settings → Pages မှာ စစ်ပါ)\n';
+        } catch (e) {
+          outputBox.textContent += 'ℹ️ Pages ကို Settings → Pages မှာ ကိုယ်တိုင် ဖွင့်နိုင်ပါတယ်\n';
+        }
+
+        const pagesUrl = `https://${owner}.github.io/${repoName}/`;
+        outputBox.textContent += '\n🎉 ပြီးဆုံးပါပြီ!\nRepo: ' + state.repoUrl + '\nPages (မိနစ်အနည်းငယ် စောင့်ပါ): ' + pagesUrl + '\n';
+
+        // Make the repo link clickable-ish in the log
+        addMsg('GitHub Repo ဖန်တီးပြီးပါပြီ: ' + state.repoUrl);
+
+      } catch (err) {
+        outputBox.textContent += '\n❌ GitHub Error: ' + err.message + '\n';
+        githubBtn.disabled = false;
+      }
+    }
+
+    githubBtn.addEventListener('click', createGithubRepo);
+
+    resetBtn.addEventListener('click', () => location.reload());
+
+    addMsg("မင်္ဂလာပါ! ကျွန်တော်က Free Create Team ရဲ့ Answer & Question Bot ပါ။\nသင် ဖန်တီးချင်တဲ့ website / app အကြောင်း အဆင့်ဆင့် မေးပါမယ်။\nပြီးရင် AI Team က code ဖန်တီးပေးပြီး GitHub မှာ အလိုအလျောက် repo တင်ပေးနိုင်ပါတယ်။");
     setTimeout(askNext, 600);
   </script>
 </body>
